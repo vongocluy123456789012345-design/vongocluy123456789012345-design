@@ -1,0 +1,7 @@
+// Trang xem thử tại máy: node profile/xem-thu.mjs rồi mở http://127.0.0.1:4173
+import { createServer } from 'node:http'; import { existsSync, readFileSync } from 'node:fs';
+const goc = new URL('../', import.meta.url);
+const trang = q => { const r = readFileSync(new URL('README.md', goc), 'utf8'); const mot = c => `<section class="${c}"><div>${r.replace(/<source[^>]*srcset="([^"]+)"[^>]*><img src="[^"]+"/g, (_, d) => `<img src="${c === 'dark' ? d : d.replace('-dark', '-light')}"`)}</div></section>`;
+  return `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Xem thử hồ sơ</title><style>body{margin:0;display:flex;flex-wrap:wrap}section{flex:1 1 ${q ? '100%' : '50%'};box-sizing:border-box;padding:24px 0}section>div{max-width:846px;margin:auto;padding:0 12px}.dark{background:#0d1117}.light{background:#fff}p{margin:0 0 16px;font-size:16px;line-height:1.5}img{max-width:100%;vertical-align:middle}</style>${q === 'light' ? '' : mot('dark')}${q === 'dark' ? '' : mot('light')}`; };
+createServer((q, s) => { const u = new URL(q.url, 'http://x'); if (u.pathname === '/') { s.setHeader('content-type', 'text/html; charset=utf-8'); return s.end(trang(u.searchParams.get('che'))); }
+  const m = u.pathname.match(/^\/profile\/cards\/([\w-]+\.svg)$/), f = m && new URL('profile/cards/' + m[1], goc); if (!f || !existsSync(f)) { s.statusCode = 404; return s.end(); } s.setHeader('content-type', 'image/svg+xml'); s.end(readFileSync(f)); }).listen(4173, '127.0.0.1', () => console.log('http://127.0.0.1:4173'));

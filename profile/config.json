@@ -1,0 +1,37 @@
+{
+  "username": "vongocluy123456789012345-design",
+  "ten": "NGỌC LŨY",
+  "vaiTro": ["Kế toán dịch vụ, tự làm phần mềm", "và mê AI"],
+  "noiO": "TP. Hồ Chí Minh, Việt Nam",
+  "veMinh": [
+    ["build: AWBook, sổ sách và hóa đơn cho kế toán dịch vụ", "hiện tại"],
+    ["learn: Văn bằng 2 Kế toán, Học viện Tài chính", "2026"],
+    ["ship: Ngocluytool, kho ứng dụng AI và công cụ video", "2026"],
+    ["work: kế toán viên công ty dịch vụ tư vấn", "2025 - 2026"],
+    ["init: bắt đầu làm kế toán dịch vụ", "2022"]
+  ],
+  "congCu": [
+    ["SmartPro", "so"], ["MISA AMIS", "may"], ["MISA SME", "cot"], ["HTKK", "to"],
+    ["EasyBook", "sach"], ["Excel", "bang"], ["Sheets", "siGooglesheets"], ["Apps Script", "siGoogleappsscript"],
+    ["Python", "siPython"], ["JavaScript", "siJavascript"], ["HTML/CSS", "siHtml5"], ["Claude Code", "siClaude"],
+    ["Firebase", "siFirebase"], ["Netlify", "siNetlify"], ["Render", "siRender"], ["PWA", "siPwa"]
+  ],
+  "conSo": [
+    ["4+", 4, "năm nghề"], ["6", 6, "công ty"], ["5", 5, "phần mềm KT"], ["10+", 10, "ứng dụng"]
+  ],
+  "nghiepVu": [
+    "Chứng từ, sổ sách", "Hóa đơn điện tử", "Kê khai thuế quý", "Tờ khai hải quan", "Tăng giảm BHXH", "Báo cáo quý", "Đối chiếu công nợ"
+  ],
+  "duAn": [
+    { "ten": "AWBook", "link": "https://github.com/vongocluy123456789012345-design/awbook-cap-nhat/releases", "moTa": "Phần mềm kế toán trên Windows: hóa đơn điện tử, tờ khai thuế và BHXH cho nhiều công ty.", "ngonNgu": "Python", "the": ["Hóa đơn", "Thuế", "BHXH"] },
+    { "ten": "Sổ kế toán Việt", "link": "https://so-ke-toan-viet.vongocluy12345678901.chatgpt.site/", "moTa": "Sổ sách trên web cho hộ kinh doanh và kế toán dịch vụ, chia sẻ bộ sổ và phân quyền.", "ngonNgu": "Web", "the": ["Hộ kinh doanh", "Phân quyền"] },
+    { "ten": "Ngocluytool", "link": "https://ngocluytool.web.app/", "moTa": "Kho ứng dụng AI và công cụ làm video: Video AI, Voice AI, AI Workspace, GCloud Hub.", "ngonNgu": "Web", "the": ["AI", "Video", "Firebase"] },
+    { "ten": "Demo giao diện", "link": "https://vongocluy123456789012345-design.github.io/vongocluy123456789012345-design/demo/", "moTa": "Một website, hai giao diện: xe container chạy theo cuộn và trang dịch vụ kế toán AI.", "ngonNgu": "HTML", "the": ["Logistics", "Kế toán"] }
+  ],
+  "lienKet": [
+    ["Website", "https://ngocluytool.web.app/", "cau"],
+    ["TikTok", "https://www.tiktok.com/@ngocluy1811", "siTiktok"],
+    ["GitHub", "https://github.com/vongocluy123456789012345-design", "siGithub"],
+    ["Hồ sơ", "https://ngocluytool.web.app/about", "nguoi"]
+  ]
+}
