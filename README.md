@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=bb81ff3b"><img src="profile/cards/streak-light.svg?v=db9c4b82" width="100%" alt="Biểu đồ đóng góp GitHub trong một năm"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=999e783e"><img src="profile/cards/streak-light.svg?v=05771543" width="100%" alt="Biểu đồ đóng góp GitHub trong một năm"></picture>
 </p>
 
 <p align="center">
