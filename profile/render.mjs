@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import subsetFont from 'subset-font';
 import * as icons from 'simple-icons';
 const goc = new URL('./', import.meta.url), doc = p => readFileSync(new URL(p, goc));
-const C = JSON.parse(doc('config.json')), MAT = JSON.parse(doc('faces.json'));
+const C = JSON.parse(doc('config.json')), NGUOI = JSON.parse(doc('nguoi.json'));
 const thuc = existsSync(new URL('data/github.json', goc));
 const RA = new URL('cards/', goc); mkdirSync(RA, { recursive: true });
 for (const f of readdirSync(RA)) if (f.endsWith('.svg')) rmSync(new URL(f, RA));
@@ -65,20 +65,20 @@ function chuO(s) { const o = []; let cot = 0;
     l.forEach((h, i) => [...h].forEach((b, j) => +b && o.push([i + 2, cot + j]))); for (const x of d) for (const [h, j] of DAU[x] ?? []) o.push([h === 10 ? 10 : h + 1, cot + j]); cot += l[0].length + 1; }
   return { o, rong: cot - 1 }; }
 
-await xuat('header', W, 420, `Võ Ngọc Lũy. ${C.vaiTro.join(' ')}. ${C.noiO}`, m => {
-  let ra = ''; const n = MAT.n, b = 292 / n;
-  MAT.faces.forEach((mat, k) => { const X = 28 + k * 306, Y = 64, nen = new Nhom(), g = new Nhom();
-    mat.forEach((h, i) => [...h].forEach((v, j) => +v ? g.them((i + j) >> 2, m.mat[v - 1], `M${n1(X + j * b)} ${n1(Y + i * b)}h5.2v5.2h-5.2z`) : 0));
-    let d = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) d += `M${n1(X + j * b)} ${n1(Y + i * b)}h5.2v5.2h-5.2z`;
-    ra += `<path fill="${m.o[0]}" d="${d}"/>` + g.ve('f', q => k * .5 + q * .07); });
-  const { o, rong: r } = chuO(C.ten), cot = r + 4, X = 654, bw = (W - 28 - X) / cot, hang = 15, Y = 84, co = new Set(o.map(([h, c]) => `${h + 2},${c + 2}`));
+const HH = 680;
+await xuat('header', W, HH, `Võ Ngọc Lũy. ${C.vaiTro.join(' ')}. ${C.noiO}`, m => {
+  // hai người: các ô cùng màu liền nhau gộp thành một dải, rồi phủ lưới màu nền lên để thành ô vuông
+  const { rong: nx, cao: ny, o: anh } = NGUOI, b = (HH - 56) / ny, X0 = 28, Y0 = 28, ng = new Nhom();
+  anh.forEach((h, i) => { for (let j = 0; j < nx;) { let k = j + 1; const q = (i + j) >> 3; while (k < nx && h[k] === h[j] && (i + k) >> 3 === q) k++; if (+h[j]) ng.them(q, m.mat[h[j] - 1], `M${j} ${i}h${k - j}v1h${j - k}z`); j = k; } });
+  let ra = `<defs><pattern id="l" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M0 .92h1M.92 0v1" stroke="${m.the}" stroke-width=".16"/></pattern></defs><g transform="translate(${X0} ${Y0}) scale(${b.toFixed(4)})"><rect width="${nx}" height="${ny}" fill="${m.o[0]}"/>${ng.ve("f", q => .1 + q * .07)}<rect width="${nx}" height="${ny}" fill="url(#l)"/></g>`;
+  const { o, rong: r } = chuO(C.ten), cot = r + 4, X = X0 + nx * b + 26, bw = (W - 28 - X) / cot, hang = 25, le = 7, Y = 78, co = new Set(o.map(([h, c]) => `${h + le},${c + 2}`));
   const sang = new Nhom(), nhieu = new Nhom(), rd = ngau(18); let nen = '';
   for (let h = 0; h < hang; h++) for (let c = 0; c < cot; c++) { const d = oD(X + c * bw, Y + h * bw, bw * .84); nen += d; if (co.has(`${h},${c}`)) sang.them(c, m.nhan === MAU.light.nhan ? m.o[4] : m.o[3], d); const v = rd(); if (v > .5) nhieu.them(c >> 1, m.o[v > .9 ? 3 : v > .72 ? 2 : 1], d); }
   ra += `<path fill="${m.o[0]}" d="${nen}"/>` + nhieu.ve('x', c => .4 + c * .07) + sang.ve('p', c => .5 + c * .04);
-  ra += `<defs><linearGradient id="g"><stop stop-color="${m.loe}" stop-opacity="0"/><stop offset=".5" stop-color="${m.loe}"/><stop offset="1" stop-color="${m.loe}" stop-opacity="0"/></linearGradient><clipPath id="c"><path d="${o.map(([h, c]) => oD(X + (c + 2) * bw, Y + (h + 2) * bw, bw * .84)).join('')}"/></clipPath></defs><g clip-path="url(#c)"><rect class="s" x="${X - 120}" y="${Y}" width="110" height="${hang * bw}" fill="url(#g)"/></g>`;
-  const g = (X + W - 28) / 2, y = Y + hang * bw + 46;
-  C.vaiTro.forEach((s, i) => ra += chu(g, y + i * 32, s, { c: m.chu, f: 26, b: 1, a: 'middle' }));
-  return ra + chu(g, y + C.vaiTro.length * 32 + 6, '+ ' + C.noiO, { c: m.phu, f: 21, a: 'middle' });
+  ra += `<defs><linearGradient id="g"><stop stop-color="${m.loe}" stop-opacity="0"/><stop offset=".5" stop-color="${m.loe}"/><stop offset="1" stop-color="${m.loe}" stop-opacity="0"/></linearGradient><clipPath id="c"><path d="${o.map(([h, c]) => oD(X + (c + 2) * bw, Y + (h + le) * bw, bw * .84)).join('')}"/></clipPath></defs><g clip-path="url(#c)"><rect class="s" x="${X - 120}" y="${Y}" width="110" height="${hang * bw}" fill="url(#g)"/></g>`;
+  const g = (X + W - 28) / 2, y = Y + hang * bw + 62;
+  C.vaiTro.forEach((s, i) => ra += chu(g, y + i * 38, s, { c: m.chu, f: 30, b: 1, a: 'middle' }));
+  return ra + chu(g, y + C.vaiTro.length * 38 + 10, '+ ' + C.noiO, { c: m.phu, f: 24, a: 'middle' });
 });
 
 await xuat('about', W, 86 + C.veMinh.length * 50, `Về mình: ${C.veMinh.map(x => x.join(', ')).join('; ')}`, m => {
