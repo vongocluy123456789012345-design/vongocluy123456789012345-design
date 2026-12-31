@@ -133,7 +133,9 @@ for (const [i, [t, , k]] of C.lienKet.entries()) await xuat(`link-${i + 1}`, 300
 await xuat('footer', W, 160, 'git push origin main: Everything up-to-date', m => { let r = lenh('git push origin main', m); const n = 60, b = (W - 56) / n; for (let i = 0; i < n; i++) r += `<g class="p" style="animation-delay:${n1(.2 + i * .04)}s"><path fill="${m.o[1 + Math.floor(i / 15)]}" d="${oD(28 + i * b, 72, b * .84)}"/></g>`; return r + chu(28, 132, 'Everything up-to-date', { c: m.phu, f: 21, lop: 'f', tre: 2.9 }); });
 
 // ---- README
-const anh = (ten, w, alt, link) => { const p = `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${ten}-dark.svg"><img src="profile/cards/${ten}-light.svg" width="${w}" alt="${esc(alt)}"></picture>`; return link ? `<a href="${esc(link)}">${p}</a>` : p; };
+// mã theo nội dung: thẻ đổi thì địa chỉ đổi, trình duyệt không giữ ảnh cũ
+const tep = (ten, che) => `profile/cards/${ten}-${che}.svg?v=${createHash('sha1').update(doc(`cards/${ten}-${che}.svg`)).digest('hex').slice(0, 8)}`;
+const anh = (ten, w, alt, link) => { const p = `<picture><source media="(prefers-color-scheme: dark)" srcset="${tep(ten, 'dark')}"><img src="${tep(ten, 'light')}" width="${w}" alt="${esc(alt)}"></picture>`; return link ? `<a href="${esc(link)}">${p}</a>` : p; };
 const kho = (...x) => `<p align="center">\n${x.map(s => '  ' + s).join('\n')}\n</p>\n`;
 const da = C.duAn.map((p, i) => anh(`project-${i + 1}`, '49%', `${p.ten}: ${p.moTa}`, p.link));
 writeFileSync(new URL('../README.md', goc), ['<!-- Tự sinh từ profile/render.mjs. Muốn sửa nội dung: sửa profile/config.json -->', '',
